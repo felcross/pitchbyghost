@@ -1,0 +1,18 @@
+{
+  "titulo": "Intelligence Made Invisible",
+  "subtitulo": "Ghost Data Studio",
+  "musica": "/decks/exemplo-cliente/audio/ambiente.mp3",
+  "slides": [
+    { "id": "01", "imagem": "/decks/exemplo-cliente/img/01.jpg", "duracao": 5 },
+    { "id": "02", "imagem": "/decks/exemplo-cliente/img/02.jpg", "duracao": 5 },
+    { "id": "03", "imagem": "/decks/exemplo-cliente/img/03.jpg", "duracao": 5 },
+    { "id": "04", "imagem": "/decks/exemplo-cliente/img/04.jpg", "duracao": 5 },
+    { "id": "05", "imagem": "/decks/exemplo-cliente/img/05.jpg", "duracao": 5 },
+    { "id": "06", "imagem": "/decks/exemplo-cliente/img/06.jpg", "duracao": 5 },
+    { "id": "07", "imagem": "/decks/exemplo-cliente/img/07.jpg", "duracao": 5 },
+    { "id": "08", "imagem": "/decks/exemplo-cliente/img/08.jpg", "duracao": 5 },
+    { "id": "09", "imagem": "/decks/exemplo-cliente/img/09.jpg", "duracao": 5 },
+    { "id": "10", "imagem": "/decks/exemplo-cliente/img/10.jpg", "duracao": 5 },
+    { "id": "11", "imagem": "/decks/exemplo-cliente/img/11.jpg", "duracao": 5 }
+  ]
+}

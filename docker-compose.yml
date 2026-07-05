@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  pitchbyghost:
+    build: .
+    container_name: pitchbyghost
+    restart: always
+    ports:
+      - "8083:3000"
+    networks:
+      - rede_vps
+
+networks:
+  rede_vps:
+    external: true
