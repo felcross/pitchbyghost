@@ -9,7 +9,7 @@ interface SlideStageProps {
 
 export function SlideStage({ imagemSrc, chaveTroca }: SlideStageProps) {
   return (
-    <div className="relative w-full max-w-5xl">
+    <div className="relative w-full max-w-5xl px-4 md:px-8 md:max-w-7xl">
       <div className="relative aspect-video overflow-hidden rounded-2xl bg-dark">
         <AnimatePresence mode="wait">
           <motion.img

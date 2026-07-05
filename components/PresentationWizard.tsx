@@ -32,7 +32,6 @@ export function PresentationWizard({ deck }: PresentationWizardProps) {
     reiniciar,
   } = usePresentationTimer(deck.slides);
 
-  // Áudio: toca em loop durante apresentação, para quando acaba
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || estado !== "apresentando") return;
@@ -44,7 +43,6 @@ export function PresentationWizard({ deck }: PresentationWizardProps) {
     }
   }, [pausado, acabou, estado]);
 
-  // Space para pausar/retomar
   useEffect(() => {
     if (estado !== "apresentando") return;
 
@@ -59,7 +57,6 @@ export function PresentationWizard({ deck }: PresentationWizardProps) {
     return () => window.removeEventListener("keydown", aoTeclar);
   }, [estado, pausado, pausar, retomar]);
 
-  // Botão some após inatividade do mouse
   useEffect(() => {
     if (estado !== "apresentando") return;
 
@@ -94,7 +91,7 @@ export function PresentationWizard({ deck }: PresentationWizardProps) {
   };
 
   return (
-    <div className={`relative h-dvh w-full ${estado === "titulo" ? "bg-cream" : "bg-dark"}`}>
+    <div className={`relative h-dvh w-full ${estado === "titulo" ? "bg-cream" : "bg-cream"}`}>
       <audio ref={audioRef} src={deck.musica} loop preload="auto" />
 
       <AnimatePresence mode="wait">
@@ -113,7 +110,7 @@ export function PresentationWizard({ deck }: PresentationWizardProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="flex h-full w-full items-center justify-center px-6"
+            className="flex h-full w-full items-center justify-center px-4 md:px-8"
           >
             <SlideStage imagemSrc={slideAtual.imagem} chaveTroca={indiceAtual} />
 
@@ -130,7 +127,7 @@ export function PresentationWizard({ deck }: PresentationWizardProps) {
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="fixed bottom-10 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-4"
+                className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-4 md:bottom-10"
               >
                 <button
                   onClick={reiniciarTudo}
