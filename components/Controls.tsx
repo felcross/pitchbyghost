@@ -10,8 +10,8 @@ export function PauseButton({ visivel, pausado, onPausar, onRetomar }: PauseButt
     <button
       onClick={pausado ? onRetomar : onPausar}
       aria-label={pausado ? "Retomar apresentação" : "Pausar apresentação"}
-      className={`fixed bottom-6 right-6 z-50 flex h-14 w-14 select-none items-center justify-center rounded-full border border-white/30 bg-transparent transition-all duration-500 hover:border-white/50 hover:text-white/70 ${
-        visivel ? "text-white/40" : "pointer-events-none text-transparent"
+      className={`fixed bottom-6 right-6 z-50 flex h-14 w-14 select-none items-center justify-center rounded-full border border-dark/30 bg-transparent text-dark/40 transition-all duration-500 hover:border-dark/50 hover:text-dark/70 md:border-white/30 md:text-white/40 md:hover:border-white/50 md:hover:text-white/70 ${
+        visivel ? "" : "pointer-events-none text-transparent md:text-transparent"
       }`}
     >
       {pausado ? (

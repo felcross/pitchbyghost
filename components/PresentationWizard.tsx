@@ -91,7 +91,7 @@ export function PresentationWizard({ deck }: PresentationWizardProps) {
   };
 
   return (
-    <div className={`relative h-dvh w-full ${estado === "titulo" ? "bg-cream" : "bg-cream"}`}>
+    <div className={`relative h-dvh w-full overflow-hidden ${estado === "titulo" ? "bg-cream" : "bg-cream"}`}>
       <audio ref={audioRef} src={deck.musica} loop preload="auto" />
 
       <AnimatePresence mode="wait">
@@ -127,17 +127,17 @@ export function PresentationWizard({ deck }: PresentationWizardProps) {
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-4 md:bottom-10"
+                className="fixed bottom-20 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-4 md:bottom-10"
               >
                 <button
                   onClick={reiniciarTudo}
-                  className="border border-white/30 px-8 py-3 font-body text-sm font-medium uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:border-accent hover:bg-accent"
+                  className="border border-dark/30 px-8 py-3 font-body text-sm font-medium uppercase tracking-[0.2em] text-dark transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-white md:border-white/30 md:text-white"
                 >
                   Apresentar novamente
                 </button>
                 <button
                   onClick={() => setEstado("titulo")}
-                  className="font-body text-xs font-medium uppercase tracking-[0.2em] text-white/40 transition-colors duration-300 hover:text-accent"
+                  className="font-body text-xs font-medium uppercase tracking-[0.2em] text-dark/50 transition-colors duration-300 hover:text-accent md:text-white/40"
                 >
                   Encerrar
                 </button>
