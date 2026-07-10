@@ -181,3 +181,84 @@ Layout full-bleed: imagem `object-cover` preenchendo `100dvh × 10vw`, controles
 - [x] Texto e ícones legíveis (scrim + backdrop-blur)
 - [x] Controles não cobertos por status bar/notch/home indicator (safe-area-inset)
 - [ ] Crop validado visualmente em todo o deck (requer teste manual)
+
+---
+
+# Spec-SDD: Cover Copy Changes & Bento-Grid Background
+
+## Fase 1: Specify
+
+### Contexto
+Screen 1 (Home) e Screen 2 (Title) precisam de atualização de copy. Screen 2 ganha fundo bento-grid com imagens de `public/capa/`.
+
+### Objetivo
+1. Atualizar copy nas duas screens
+2. Adicionar bento-grid como background da Screen 2
+3. Texto e botão ficam por cima do grid com scrim para legibilidade
+
+### Fora de escopo
+- Mudança na lógica do wizard
+- Mudança no background da Screen 1
+- Redesenho do padrão bento-grid
+
+---
+
+## Fase 2: Design
+
+| Decisão | Escolha | Motivo |
+|---------|---------|--------|
+| CSS Grid | 4 colunas desktop, 2 mobile | Padrão ghost-studio |
+| Gap entre tiles | `3px` | Consistente com ghost-studio |
+| Grid auto rows | `200px` desktop, `180px` mobile | Padrão ghost-studio |
+| Object-fit | `object-cover` em cada tile | Preenche tile sem distorção |
+| Lazy loading | `loading="lazy"` | Performance |
+| Scrim sobre grid | Gradiente preto-transparente | Contraste para texto |
+| Transição | Crossfade 0.8s (TitleScreen fade-in) | Simples, fluido |
+| Breakpoints | Mobile < 768px, Desktop ≥ 768px | Padrão Tailwind |
+| Z-index | Grid z-0, Scrim z-10, Content z-20 | Hierarquia clara |
+
+---
+
+## Fase 3: Tasks
+
+| Tarefa | Descrição | Dependências | Status |
+|--------|-----------|--------------|--------|
+| F3-T1 | Otimizar imagens de `public/capa/` para WebP | Nenhuma | ✅ Done |
+| F3-T2 | Criar componente `BentoGrid.tsx` | F3-T1 | ✅ Done |
+| F3-T3 | Atualizar copy Screen 1 (`app/page.tsx`) | Nenhuma | ✅ Done |
+| F3-T4 | Atualizar copy Screen 2 (deck JSON) | Nenhuma | ✅ Done |
+| F3-T5 | Integrar BentoGrid no TitleScreen com scrim | F3-T2 | ✅ Done |
+| F3-T6 | Transição crossfade | F3-T5 | ✅ Done |
+| F3-T7 | Build e validação | F3-T1 a T6 | ✅ Done |
+
+---
+
+## Fase 4: Execute
+
+### Arquivos Modificados
+
+| Arquivo | Mudança |
+|---------|---------|
+| `public/capa/optimized/` | 7 imagens WebP otimizadas (400px, 4-23KB cada) |
+| `components/BentoGrid.tsx` | Novo componente: CSS Grid 4col/2col, object-cover, lazy loading |
+| `app/page.tsx` | Copy: "Production Company & Creative Studio", "Ghost Studio", "Intelligence Made Invisible" |
+| `content/decks/exemplo-cliente.json` | `subtitulo`: "Ghost Data Studio" → "Ghost Studio" |
+| `components/TitleScreen.tsx` | Integrado BentoGrid (z-0) + scrim (z-10) + conteúdo branco (z-20) |
+| `scripts/optimize-capa.mjs` | Script de otimização de imagens |
+
+### Resultado
+- Build sucesso (Next.js 15, TypeScript, zero erros)
+- Bundle size: 44.8 kB (vs 39.3 kB anterior — aumento de 5.5 kB pelo BentoGrid)
+- Screen 1: "Production Company & Creative Studio", "Ghost Studio", "Intelligence Made Invisible"
+- Screen 2: "Welcome to the Invisible Floor", "Ghost Studio", "Começar"
+- Bento-grid com 7 imagens como background da Screen 2
+- Scrim garante legibilidade do texto sobre o grid
+
+### Critérios de Aceite
+- [x] Screen 1 mostra "Production Company & Creative Studio", "Ghost Studio", "Intelligence Made Invisible"
+- [x] Screen 2 mostra "Ghost Studio" (não "Ghost Data Studio")
+- [x] Screen 2 tem fundo bento-grid com imagens de `public/capa/`
+- [x] Texto e botão legíveis sobre o grid (scrim)
+- [x] Grid responsivo (4 colunas desktop, 2 mobile)
+- [x] Transição crossfade fluida (TitleScreen fade-in 0.8s)
+- [x] Build sucesso sem erros

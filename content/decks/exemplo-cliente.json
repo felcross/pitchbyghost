@@ -1,6 +1,6 @@
 {
   "titulo": "Welcome to the Invisible Floor",
-  "subtitulo": "Ghost Data Studio",
+  "subtitulo": "Ghost Studio",
   "musica": "/decks/exemplo-cliente/audio/ambiente.mp3",
   "slides": [
     { "id": "01", "imagem": "/decks/exemplo-cliente/img/01.webp", "duracao": 5 },
