@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, DM_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -17,6 +17,10 @@ const body = DM_Sans({
 export const metadata: Metadata = {
   title: "Ghost Studio — Apresentações",
   description: "Apresentações de marketing em formato wizard audiovisual.",
+};
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

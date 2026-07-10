@@ -18,10 +18,10 @@ const PASSO_MS = 100;
 
 export function usePresentationTimer(slides: Slide[]): UsePresentationTimerResult {
   const [indiceAtual, setIndiceAtual] = useState(0);
-  const [decorridoMs, setDecorridoMs] = useState(0);
   const [pausado, setPausado] = useState(false);
   const [acabou, setAcabou] = useState(false);
 
+  const decorridoMsRef = useRef(0);
   const intervaloRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const slideAtual = slides[indiceAtual] ?? null;
@@ -40,22 +40,20 @@ export function usePresentationTimer(slides: Slide[]): UsePresentationTimerResul
     }
 
     intervaloRef.current = setInterval(() => {
-      setDecorridoMs((atual) => {
-        const duracaoMs = slideAtual.duracao * 1000;
-        if (atual + PASSO_MS >= duracaoMs) {
-          // hora de avançar de slide
-          setIndiceAtual((i) => {
-            const proximoIndice = i + 1;
-            if (proximoIndice >= slides.length) {
-              setAcabou(true);
-              return i;
-            }
-            return proximoIndice;
-          });
-          return 0;
-        }
-        return atual + PASSO_MS;
-      });
+      const duracaoMs = slideAtual.duracao * 1000;
+      decorridoMsRef.current += PASSO_MS;
+
+      if (decorridoMsRef.current >= duracaoMs) {
+        setIndiceAtual((i) => {
+          const proximoIndice = i + 1;
+          if (proximoIndice >= slides.length) {
+            setAcabou(true);
+            return i;
+          }
+          return proximoIndice;
+        });
+        decorridoMsRef.current = 0;
+      }
     }, PASSO_MS);
 
     return limparIntervalo;
@@ -66,23 +64,23 @@ export function usePresentationTimer(slides: Slide[]): UsePresentationTimerResul
   const retomar = useCallback(() => setPausado(false), []);
 
   const proximo = useCallback(() => {
-    setDecorridoMs(0);
+    decorridoMsRef.current = 0;
     setIndiceAtual((i) => Math.min(i + 1, slides.length - 1));
   }, [slides.length]);
 
   const anterior = useCallback(() => {
-    setDecorridoMs(0);
+    decorridoMsRef.current = 0;
     setIndiceAtual((i) => Math.max(i - 1, 0));
   }, []);
 
   const reiniciar = useCallback(() => {
-    setDecorridoMs(0);
+    decorridoMsRef.current = 0;
     setIndiceAtual(0);
     setAcabou(false);
     setPausado(false);
   }, []);
 
-  const progresso = slideAtual ? decorridoMs / (slideAtual.duracao * 1000) : 0;
+  const progresso = slideAtual ? decorridoMsRef.current / (slideAtual.duracao * 1000) : 0;
 
   return {
     indiceAtual,

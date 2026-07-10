@@ -39,6 +39,9 @@ export function TitleScreen({ titulo, subtitulo, aoComecar }: TitleScreenProps) 
         transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
         onClick={aoComecar}
         className="bg-accent px-10 py-4 font-body text-sm font-medium uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-dark"
+        style={{
+          marginBottom: "env(safe-area-inset-bottom, 0px)",
+        }}
       >
         Começar
       </motion.button>
